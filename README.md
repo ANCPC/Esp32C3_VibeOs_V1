@@ -20,6 +20,19 @@ This project is explicitly **vibe-coded**: it was built iteratively, experimenta
 
 ---
 
+## 💡 LED Features (Personal Project — Work in Progress)
+
+The **LED system** is a **personal project** by the author. It is currently **under active development** and is **not part of the public feature set yet**.
+
+- The LED visuals and status packets are **identical to V5**, so existing PC programs that talk to the LEDs will continue to work unchanged.
+- **For now, the LED-related code can be ignored** if you are using this project as a base — it does not affect the core OS, web desktop, file system, or app system.
+- The LED project will be **publicly shared once it is completed**. Until then, treat the LED functionality as experimental and subject to change.
+- If you want to experiment with the LED code yourself, it is tagged `[V6]` where it differs from V5 in the `.ino` file. But you do not need it to use the rest of the project.
+
+> **TL;DR:** LED stuff = personal WIP, safe to ignore for now, will be shared publicly when done.
+
+---
+
 ## 📦 Requirements & Installation
 
 ### Required Hardware
@@ -95,6 +108,7 @@ Here's a quick overview of the key files in this repository:
 - **MIT-style freedom:** You are free to use this project as a starting point for your own ESP32-C3 web desktop, file server, or IoT interface.
 - **Easy to extend:** The web UI is plain HTML/JS, the file system is simple, and the partition table is documented.
 - **Learn by example:** See how a web server, file system, and persistent storage can be squeezed into 4 MB of flash.
+- **LED code optional:** The personal LED project is not required to use the OS — ignore it for now, it will be shared publicly when complete.
 
 If you build something cool on top of this, consider sharing it back — but there's no obligation. Vibe coding is about exploration.
 
