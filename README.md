@@ -74,12 +74,27 @@ You can reach the web desktop in two ways:
 
 ## 📱 Installing Your Own Apps
 
-The **App Manager** lets you install custom applications. You can:
+The **App Manager** is the built-in tool for installing custom applications onto your Continuum desktop. The installation process is intentionally simple and **drag-and-drop based**, matching the project's vibe-coded, approachable philosophy.
 
-- Drag and drop a `.html` file, a folder, or a `.zip` archive onto the App Manager window.
-- Apps are installed into the **`/Apps/`** directory on the ESP32's file system.
+### How It Works
 
-Because the project is vibe-coded and intentionally simple, you can easily inspect how apps are served and build your own.
+1.  **Open the App Manager** — You'll find it on the web desktop (typically accessible from the taskbar or application menu).
+2.  **Drag and Drop** — Simply drag one of the following from your computer onto the **App Manager** window:
+    - A single **`.html` file** (a self-contained web app).
+    - A **folder** containing your app's HTML, CSS, JavaScript, and assets.
+    - A **`.zip` archive** of your app folder.
+3.  **Installation** — The App Manager processes the dropped item and installs it into the **`/Apps/`** directory on the ESP32's internal file system.[reference:0]
+4.  **Launch** — Once installed, your app will appear on the desktop and can be launched like any other application.
+
+### Building an App
+
+Because Continuum's desktop is **web-based**, your apps are simply **HTML/CSS/JS** files. This makes development very approachable:
+
+- **Single-file app:** A single `.html` file with inline CSS and JavaScript is the simplest way to start.
+- **Folder-based app:** A folder with `index.html` as the entry point, plus separate `.css` and `.js` files for more complex projects.
+- **Vibe-coding friendly:** The code is plain and readable, so you can easily inspect how the desktop serves apps and build your own.[reference:1]
+
+> **Tip:** The `/Apps/` directory on the ESP32's file system is where all installed applications live. You can explore this directory via the built-in file manager to see how apps are structured.
 
 ---
 
@@ -94,9 +109,10 @@ Here's a quick overview of the key files in this repository:
 | `partitions.csv` | Custom partition table defining the flash layout (storage, app, etc.). |
 | `make_webui.py` | Python script for generating or building the web UI assets. |
 | `tools/install_partitions.sh` | Optional helper script to add the partition scheme to the Arduino IDE menu. |
+| `web/` | Contains the web UI source files (`core.js`, `sdk.js`, `head.html`, and the `apps/` directory). |
 | `LICENSE` | License file for the project. |
 
-> **Note:** The repository may contain additional files not listed here. The structure is intentionally lightweight to make it easy to understand and modify.
+> **Note:** The `web/` directory holds the actual HTML/JS code that powers the desktop and the App Manager. This is the place to look if you want to understand or modify how applications are served and installed.
 
 ---
 
@@ -109,6 +125,7 @@ Here's a quick overview of the key files in this repository:
 - **Easy to extend:** The web UI is plain HTML/JS, the file system is simple, and the partition table is documented.
 - **Learn by example:** See how a web server, file system, and persistent storage can be squeezed into 4 MB of flash.
 - **LED code optional:** The personal LED project is not required to use the OS — ignore it for now, it will be shared publicly when complete.
+- **App system included:** The App Manager and drag-and-drop installation are built-in, giving you a ready-made way to extend your own desktop with new applications.
 
 If you build something cool on top of this, consider sharing it back — but there's no obligation. Vibe coding is about exploration.
 
